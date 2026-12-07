@@ -1,3 +1,11 @@
+let number1, number2, answer;
+let question = 1;
+let attempt = 1;
+const TOTAL_QUESTIONS = 10;
+const TOTAL_ATTEMPTS = 3;
+let math = "add";
+let difficulty = "easy"
+
 let i;
 const audioElements = document.querySelectorAll("audio");
 
@@ -22,25 +30,34 @@ while (i < audioElements.length) {
     i++;
 }
 
-const allButton = document.querySelectorAll("button");
-
+const allButtons = document.querySelectorAll("button");
 
 const calcButtons = document.querySelectorAll(".buttons button");
 
+const displayElements = document.querySelectorAll(".display span")
+const display = makeObjectUsingList(displayElements);
 
-const displayElements = document.querySelectorAll(".display span");
-const display = {};
-i = 0;
-while (i < displayElements.length) {
-    const item = displayElements[i];
-    display[item.id] = item
-    i++;
+console.log(".disply", display);
+
+//find all elements of the sidebar.
+const sidebarElements = document.querySelectorAll(".sidebar-element");
+const sidebar = makeObjectUsingList(sidebarElements);
+console.log(".sidebar", sidebar);
+
+//
+//HELPER FUNCTION
+//
+
+function makeObjectUsingList(list) {
+    const container = {};
+    i = 0;
+    while (i < list.length) {
+        const item = list[i];
+        container[item.id] = item;
+        i++;
+    }
+    return container;
 }
-console.log("display", display);
-
-//
-// HELPER FUNCTIONS
-//
 
 function hideAllDisplayElements() {
     i = 0;
@@ -52,6 +69,7 @@ function hideAllDisplayElements() {
 
 function disableCalcButtons() {
     i = 0;
+    console.log(calcButtons);
     while (i < calcButtons.length) {
         calcButtons[i].disabled = true;
         i++;
@@ -71,7 +89,7 @@ function show(element) {
 }
 
 //
-// EVENT LISTENERS
+//EVENT LISTENERS
 //
 
 function playRandomClick() {
@@ -81,18 +99,29 @@ function playRandomClick() {
 }
 
 //
-// GAME MECHANICS
+//GAME MECHANICS
 //
 
+function startGame() {
+    hide(sidebar.startForm);
+    show(sidebar.nextForm);
+}
+
 function setup() {
-    i = 0
-    while (i < allButton.length) {
-        let button = allButton[i];
+    i = 0;
+    while (i < allButtons.length) {
+        let button = allButtons[i];
         button.addEventListener("click", playRandomClick);
-        i++;
+
+        if(button.id === "startButton") {
+            button.addEventListener("click", startGame)
+        }
+        i++
     }
 
     hideAllDisplayElements();
     disableCalcButtons();
+    hide(sidebar.win);
+    hide(sidebar.nextForm);
 }
 setup();
