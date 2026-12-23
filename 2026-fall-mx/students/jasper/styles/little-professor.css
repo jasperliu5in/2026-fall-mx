@@ -74,3 +74,24 @@ button:disabled {
 .hide {
   display: none;
 }
+
+.sidebar button {
+  width: 100%;
+}
+
+fieldset {
+  margin-block: 10px;
+  border: 2px solid rgb(134 59 30);
+  border-radius: 10px;
+  padding-block: 0;
+}
+
+legend {
+  padding-inline: 10px;
+  color: rgb(105 29 0);
+}
+
+label {
+  display: block;
+  margin-block: 15px;
+}
